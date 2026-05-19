@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Angular build/cache output
+.angular/
+dist/
+www/
+
+# Capacitor generated files
+android/
+ios/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime and environment files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.atl/
+TA_EX_7.docx
+
+# LaTeX/Overleaf generated files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+_minted-*/

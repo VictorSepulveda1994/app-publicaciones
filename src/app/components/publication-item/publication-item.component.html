@@ -1,0 +1,20 @@
+<ion-item lines="full" class="publication-item">
+  <ion-img slot="start" [src]="publication.imageUrl" [alt]="publication.title"></ion-img>
+
+  <div class="publication-content">
+    <strong class="publication-title">{{ publication.title }}</strong>
+    <span class="publication-date">
+      Fecha: {{ publication.createdAt ? (publication.createdAt | publicationDate) : 'no disponible' }}
+    </span>
+  </div>
+
+  <ion-button
+    aria-label="Eliminar publicación"
+    color="danger"
+    fill="clear"
+    slot="end"
+    (click)="requestDelete()"
+  >
+    <ion-icon name="trash" slot="icon-only"></ion-icon>
+  </ion-button>
+</ion-item>

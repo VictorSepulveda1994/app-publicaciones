@@ -1,0 +1,18 @@
+<ion-list *ngIf="publications.length > 0; else emptyState">
+  <app-publication-item
+    *ngFor="let publication of publications; trackBy: trackByPublicationId"
+    [publication]="publication"
+    (deleteRequested)="deleteRequested.emit($event)"
+  ></app-publication-item>
+</ion-list>
+
+<ng-template #emptyState>
+  <ion-item lines="none" class="empty-state">
+    <ion-label>
+      <h2>No hay publicaciones</h2>
+      <ion-text color="medium">
+        <p>Presiona el botón + para crear la primera publicación.</p>
+      </ion-text>
+    </ion-label>
+  </ion-item>
+</ng-template>

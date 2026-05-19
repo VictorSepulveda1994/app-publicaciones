@@ -1,0 +1,389 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Informe Técnico - App Publicaciones
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt, a4paper]{article}
+
+%----------------------------------------------------------------------------------------
+%   PAQUETES
+%----------------------------------------------------------------------------------------
+
+\usepackage[spanish]{babel}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{minted}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{float}
+
+%----------------------------------------------------------------------------------------
+%   CONFIGURACIÓN
+%----------------------------------------------------------------------------------------
+
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+
+\setstretch{1.15}
+
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=3cm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=cyan,
+    pdftitle={Informe Técnico - App Publicaciones},
+    pdfauthor={Nombre Apellido},
+}
+
+\usemintedstyle{friendly}
+\setminted{
+    fontsize=\small,
+    linenos,
+    frame=lines,
+    breaklines,
+    tabsize=2
+}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0em}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+\title{}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+
+    \begin{minipage}[t]{0.45\textwidth}
+        \raggedright
+        % Archivo requerido en Overleaf: logo1.png
+        \includegraphics[width=4.5cm]{logo1.png}
+    \end{minipage}
+    \hfill
+
+    \vspace{4cm}
+
+    {\Huge\bfseries Examen de Desarrollo de Aplicaciones Híbridas}\\[0.5cm]
+    {\LARGE\bfseries Informe Técnico: App Publicaciones}\\[2cm]
+
+    \vfill
+
+    \begin{flushleft}
+    \large
+    \textbf{Estudiante:} Victor Manuel Sepulveda Urbina \\[0.5cm]
+    \textbf{Fecha:} \today \\[0.5cm]
+    \textbf{Repositorio:} \href{https://github.com/VictorSepulveda1994/app-publicaciones.git}{github.com/VictorSepulveda1994/app-publicaciones}
+    \end{flushleft}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introducción}
+
+El presente informe describe el desarrollo de una aplicación híbrida construida con Ionic y Angular para la comunidad ``Peor es Nada''. La solución corresponde a un mantenedor de publicaciones comunitarias, donde los usuarios pueden crear avisos de utilidad pública, adjuntar una fotografía, visualizar sus publicaciones y eliminar registros mediante una confirmación.
+
+El proyecto fue desarrollado para entorno web y considera los contenidos solicitados en el taller: componentes de Ionic, componentes de Angular, servicios, rutas, validación de formularios, persistencia local, plugin de cámara, uso de pipe y comunicación entre componentes.
+
+\section{Creación del proyecto Ionic + Angular}
+
+Para desarrollar la aplicación se utilizó Ionic con Angular. Esta combinación permite construir una interfaz orientada a dispositivos móviles usando componentes visuales de Ionic, junto con la estructura modular de Angular basada en páginas, componentes, servicios y pipes.
+
+La aplicación se organizó como un proyecto web funcional. El comando de construcción fue ejecutado correctamente mediante:
+
+\begin{minted}{bash}
+npm run build
+\end{minted}
+
+Durante la ejecución en navegador se puede iniciar el proyecto con:
+
+\begin{minted}{bash}
+npm start
+\end{minted}
+
+\section{Estructura de la solución}
+
+La solución se dividió en páginas, componentes, servicios, modelo y pipe para separar responsabilidades y mantener el código ordenado.
+
+\subsection{Páginas principales}
+
+\begin{itemize}
+    \item \textbf{Publicaciones:} muestra el listado de avisos registrados por el usuario y permite solicitar la eliminación de una publicación.
+    \item \textbf{Publicación:} contiene el formulario para crear un nuevo aviso, tomar una fotografía y guardar la información.
+\end{itemize}
+
+\subsection{Componentes reutilizables}
+
+\begin{itemize}
+    \item \texttt{publication-list}: renderiza el listado completo de publicaciones.
+    \item \texttt{publication-item}: representa cada aviso dentro del listado, mostrando imagen, título, fecha y botón de eliminación.
+    \item \texttt{confirm-delete-modal}: muestra una ventana modal para confirmar la eliminación.
+    \item \texttt{publication-form-page}: página/formulario para ingresar una nueva publicación.
+\end{itemize}
+
+\subsection{Servicios y modelo}
+
+\begin{itemize}
+    \item \texttt{PublicationStorageService}: administra la carga, guardado y eliminación de publicaciones mediante Preferences.
+    \item \texttt{PhotoService}: encapsula el uso del plugin Camera de Capacitor.
+    \item \texttt{Publication}: modelo TypeScript que define la estructura de una publicación.
+\end{itemize}
+
+\section{Diseño de la interfaz gráfica}
+
+La interfaz se diseñó tomando como referencia las pantallas sugeridas en el taller. La primera pantalla muestra los avisos creados por el usuario y la segunda permite registrar una publicación nueva.
+
+\subsection{Pantalla de publicaciones}
+
+La pantalla principal incluye una barra superior con el título ``Publicaciones'', un listado de avisos, una fotografía por publicación, el título, la fecha formateada y un botón de eliminación. Además, incorpora un botón flotante para navegar hacia el formulario de creación.
+
+\begin{figure}[H]
+    \centering
+    % Reemplazar por captura real de la app en funcionamiento.
+    \includegraphics[width=0.55\textwidth]{captura-publicaciones.png}
+    \caption{Pantalla de listado de publicaciones.}
+\end{figure}
+
+\subsection{Pantalla de creación de publicación}
+
+El formulario permite ingresar el título, capturar una fotografía, escribir la descripción y guardar el aviso. La fecha no se solicita al usuario, porque se registra automáticamente al momento de guardar.
+
+\begin{figure}[H]
+    \centering
+    % Reemplazar por captura real de la app en funcionamiento.
+    \includegraphics[width=0.55\textwidth]{captura-formulario.png}
+    \caption{Pantalla de creación de publicación.}
+\end{figure}
+
+\section{Comunicación entre componentes}
+
+La aplicación utiliza comunicación entre componentes mediante \texttt{@Input} y \texttt{@Output}. Esto permite que los componentes hijos reciban datos y emitan eventos hacia el componente o página contenedora.
+
+\subsection{Uso de \texttt{@Input}}
+
+El componente \texttt{publication-item} recibe una publicación desde el componente de listado para mostrar sus datos en pantalla.
+
+\begin{minted}[label=src/app/components/publication-item/publication-item.component.ts]{typescript}
+@Input({ required: true }) publication!: Publication;
+\end{minted}
+
+\subsection{Uso de \texttt{@Output}}
+
+El mismo componente emite un evento cuando el usuario presiona el botón de eliminar. De esta forma, la página principal puede abrir el modal de confirmación antes de borrar el registro.
+
+\begin{minted}[label=src/app/components/publication-item/publication-item.component.ts]{typescript}
+@Output() deleteRequested = new EventEmitter<Publication>();
+
+requestDelete(): void {
+  this.deleteRequested.emit(this.publication);
+}
+\end{minted}
+
+En el listado se utiliza el evento emitido para comunicar la solicitud de eliminación al componente superior.
+
+\begin{minted}[label=src/app/components/publication-list/publication-list.component.html]{html}
+<app-publication-item
+  *ngFor="let publication of publications; trackBy: trackByPublicationId"
+  [publication]="publication"
+  (deleteRequested)="deleteRequested.emit($event)">
+</app-publication-item>
+\end{minted}
+
+\section{Uso de directivas estructurales}
+
+La interfaz utiliza directivas estructurales de Angular para construir vistas dinámicas. En el listado se usa \texttt{*ngFor} para recorrer las publicaciones y \texttt{*ngIf} para mostrar un estado vacío cuando no existen avisos registrados.
+
+\begin{minted}[label=src/app/components/publication-list/publication-list.component.html]{html}
+<ion-list *ngIf="publications.length > 0; else emptyState">
+  <app-publication-item
+    *ngFor="let publication of publications; trackBy: trackByPublicationId"
+    [publication]="publication"
+    (deleteRequested)="deleteRequested.emit($event)">
+  </app-publication-item>
+</ion-list>
+\end{minted}
+
+\section{Validaciones del formulario}
+
+El formulario fue implementado con formularios reactivos de Angular. Las reglas de validación aplicadas cumplen con lo solicitado en la pauta:
+
+\begin{itemize}
+    \item todos los campos son obligatorios;
+    \item el título debe tener al menos 5 caracteres;
+    \item la descripción debe tener al menos 20 caracteres;
+    \item la fotografía es obligatoria;
+    \item se muestran mensajes explicativos cuando los datos no son válidos.
+\end{itemize}
+
+\begin{minted}[label=src/app/pages/publication-form-page/publication-form-page.component.ts]{typescript}
+readonly publicationForm = this.formBuilder.nonNullable.group({
+  title: ['', [Validators.required, Validators.minLength(5)]],
+  description: ['', [Validators.required, Validators.minLength(20)]],
+  imageUrl: ['', [Validators.required]]
+});
+\end{minted}
+
+Antes de guardar, el formulario marca todos los controles como tocados. Si hay errores, se bloquea el registro de la publicación.
+
+\begin{minted}[label=src/app/pages/publication-form-page/publication-form-page.component.ts]{typescript}
+this.publicationForm.markAllAsTouched();
+
+if (this.publicationForm.invalid || this.saving) {
+  return;
+}
+\end{minted}
+
+\section{Persistencia local con Preferences}
+
+La persistencia de datos se implementó usando \texttt{@capacitor/preferences}. Esta alternativa permite guardar las publicaciones localmente en el dispositivo o navegador sin utilizar una base de datos relacional.
+
+El servicio centraliza la lógica para cargar, agregar, eliminar y persistir publicaciones. Cuando se crea un aviso nuevo, la fecha se genera automáticamente con la fecha actual.
+
+\begin{minted}[label=src/app/services/publication-storage.service.ts]{typescript}
+async addPublication(publication: Omit<Publication, 'id' | 'createdAt'>): Promise<void> {
+  const newPublication: Publication = {
+    ...publication,
+    id: crypto.randomUUID(),
+    createdAt: new Date().toISOString()
+  };
+
+  await this.persist([newPublication, ...this.publicationsSubject.value]);
+}
+\end{minted}
+
+El guardado se realiza serializando la lista de publicaciones en formato JSON.
+
+\begin{minted}[label=src/app/services/publication-storage.service.ts]{typescript}
+await Preferences.set({
+  key: STORAGE_KEY,
+  value: JSON.stringify(publications)
+});
+\end{minted}
+
+\section{Uso del plugin Camera}
+
+Para cumplir con el requisito de capturar una fotografía, se integró el plugin \texttt{@capacitor/camera}. La captura se encapsuló en un servicio para separar la lógica de cámara del formulario.
+
+\begin{minted}[label=src/app/services/photo.service.ts]{typescript}
+const photo = await Camera.getPhoto({
+  quality: 85,
+  allowEditing: false,
+  resultType: CameraResultType.DataUrl,
+  source: CameraSource.Camera
+});
+\end{minted}
+
+El resultado se guarda como \texttt{DataUrl}, lo que permite mostrar una vista previa de la imagen y luego persistirla junto con la publicación.
+
+En entorno web se registraron los elementos PWA de Ionic para mejorar la experiencia de cámara en navegador. En algunos navegadores puede aparecer una advertencia interna de Vite relacionada con imports dinámicos de Ionic, pero esta no impide la ejecución ni la construcción del proyecto.
+
+\section{Uso de Pipe para formatear la fecha}
+
+La fecha de la publicación no es ingresada por el usuario. Se toma automáticamente al guardar y luego se muestra en el listado mediante un pipe personalizado llamado \texttt{publicationDate}.
+
+\begin{minted}[label=src/app/pipes/publication-date.pipe.ts]{typescript}
+@Pipe({
+  name: 'publicationDate',
+  standalone: true
+})
+export class PublicationDatePipe implements PipeTransform {
+  transform(value: string): string {
+    const date = new Date(value);
+
+    if (!value?.trim() || Number.isNaN(date.getTime())) {
+      return 'no disponible';
+    }
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+}
+\end{minted}
+
+\section{Modal de confirmación para eliminar}
+
+La eliminación de publicaciones se realiza mediante una ventana modal de confirmación. Este comportamiento evita borrar registros accidentalmente y cumple con el requisito de utilizar un modal para confirmar la acción.
+
+\begin{minted}[label=src/app/pages/publications-page/publications-page.component.ts]{typescript}
+const modal = await this.modalController.create({
+  component: ConfirmDeleteModalComponent,
+  componentProps: { publicationTitle: publication.title }
+});
+
+await modal.present();
+const { data, role } = await modal.onDidDismiss<boolean>();
+
+if (role === 'confirm' && data) {
+  await this.publicationStorage.deletePublication(publication.id);
+}
+\end{minted}
+
+\section{Componentes Ionic utilizados}
+
+La interfaz utiliza componentes visuales de Ionic para construir una experiencia móvil. Entre ellos se encuentran:
+
+\begin{itemize}
+    \item \texttt{ion-list} para mostrar el listado de publicaciones;
+    \item \texttt{ion-item} para representar cada publicación;
+    \item \texttt{ion-img} para mostrar la fotografía;
+    \item \texttt{ion-input} y \texttt{ion-textarea} para el formulario;
+    \item \texttt{ion-button} para guardar, tomar foto y eliminar;
+    \item \texttt{ion-modal} mediante \texttt{ModalController} para confirmar la eliminación;
+    \item \texttt{ion-fab} para el botón flotante de creación.
+\end{itemize}
+
+\section{Dificultades encontradas}
+
+Durante el desarrollo se presentaron las siguientes dificultades:
+
+\begin{enumerate}
+    \item \textbf{Cámara en entorno web:} en navegador, Capacitor puede abrir un selector de archivos si no se registran los elementos PWA de Ionic. Se incorporó \texttt{@ionic/pwa-elements} para mejorar este comportamiento.
+    \item \textbf{Formato de fecha:} se decidió crear un pipe personalizado con formato manual \texttt{yyyy-MM-dd}, evitando depender de configuraciones adicionales de locale.
+    \item \textbf{Distribución visual del listado:} se ajustó el diseño del item para que la imagen, el título, la fecha y el botón de eliminación fueran visibles y legibles.
+\end{enumerate}
+
+\section{Reflexión final}
+
+\paragraph{¿Qué problemas tuve?}
+Los principales desafíos estuvieron relacionados con la integración de la cámara en navegador, la persistencia local de datos y la necesidad de mantener una interfaz clara y similar a la referencia entregada.
+
+\paragraph{¿Cómo puedo mejorar?}
+\begin{itemize}
+    \item agregar pruebas automatizadas para servicios y componentes;
+    \item mejorar la retroalimentación visual al guardar o eliminar publicaciones;
+    \item realizar pruebas en un dispositivo móvil real para validar mejor el comportamiento de la cámara.
+\end{itemize}
+
+\paragraph{¿En qué necesito ayuda?}
+\begin{itemize}
+    \item profundizar en el uso de plugins nativos con Capacitor;
+    \item mejorar la publicación de aplicaciones Ionic en plataformas móviles;
+    \item fortalecer buenas prácticas de arquitectura y pruebas en Angular.
+\end{itemize}
+
+\section{Conclusión}
+
+La aplicación desarrollada cumple con los requerimientos principales del taller. Permite crear publicaciones comunitarias, capturar y mostrar fotografías, validar los datos ingresados, guardar información localmente, mostrar fechas formateadas con un pipe y confirmar la eliminación mediante un modal.
+
+Además, la solución utiliza componentes de Ionic y Angular, divide la complejidad en componentes reutilizables, emplea servicios para separar la lógica de negocio y mantiene una estructura clara para facilitar su revisión y mantenimiento.
+
+\end{document}

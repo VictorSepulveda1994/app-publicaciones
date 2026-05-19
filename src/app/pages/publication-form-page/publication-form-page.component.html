@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="publicationForm" (ngSubmit)="savePublication()" novalidate>
+    <ion-item>
+      <ion-label position="stacked">Título</ion-label>
+      <ion-input formControlName="title" placeholder="Ej: Jornada solidaria"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="title.touched && title.hasError('required')">
+      El título es obligatorio.
+    </ion-note>
+    <ion-note color="danger" *ngIf="title.touched && title.hasError('minlength')">
+      El título debe tener al menos 5 caracteres.
+    </ion-note>
+
+    <ion-button expand="block" type="button" class="photo-button" (click)="takePhoto()">
+      <ion-icon name="camera" slot="start"></ion-icon>
+      Tomar foto
+    </ion-button>
+    <ion-note color="danger" *ngIf="imageUrl.touched && imageUrl.hasError('required')">
+      La foto de la publicación es obligatoria.
+    </ion-note>
+    <ion-note color="danger" *ngIf="photoError">{{ photoError }}</ion-note>
+
+    <div class="preview" *ngIf="imageUrl.value; else noPhoto">
+      <ion-img [src]="imageUrl.value" alt="Vista previa de la foto capturada"></ion-img>
+    </div>
+    <ng-template #noPhoto>
+      <div class="empty-preview">
+        <ion-icon name="image"></ion-icon>
+        <span>Vista previa de la foto</span>
+      </div>
+    </ng-template>
+
+    <ion-item>
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea
+        formControlName="description"
+        placeholder="Describe la publicación comunitaria"
+        autoGrow="true"
+        rows="5"
+      ></ion-textarea>
+    </ion-item>
+    <ion-note color="danger" *ngIf="description.touched && description.hasError('required')">
+      La descripción es obligatoria.
+    </ion-note>
+    <ion-note color="danger" *ngIf="description.touched && description.hasError('minlength')">
+      La descripción debe tener al menos 20 caracteres.
+    </ion-note>
+
+    <ion-button expand="block" type="submit" class="save-button" [disabled]="saving">
+      <ion-icon name="save" slot="start"></ion-icon>
+      Guardar
+    </ion-button>
+  </form>
+</ion-content>

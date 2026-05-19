@@ -1,0 +1,18 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Confirmar eliminación</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p>¿Deseas eliminar la publicación <strong>{{ publicationTitle }}</strong>?</p>
+  <p>Esta acción solo se puede revertir creando una nueva publicación.</p>
+
+  <div class="actions">
+    <ion-button fill="outline" color="medium" (click)="cancel()">Cancelar</ion-button>
+    <ion-button color="danger" (click)="confirm()">Eliminar</ion-button>
+  </div>
+</ion-content>
